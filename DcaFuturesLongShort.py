@@ -43,13 +43,13 @@ class DcaFuturesLongShort(IStrategy):
 
     # --- Futures ---
     can_short = True                 # allow short entries
-    leverage_value = 2.0             # leverage used for every trade (capped by exchange max)
+    leverage_value = 3.0             # leverage used for every trade (capped by exchange max)
 
     # --- Amount per entry ---
     # Amount of stake currency (e.g. USDT) for the FIRST entry of every trade.
     # Example: 100.0 = 100 USDT margin per trade. Used as-is unless it is outside
     # the min/max the exchange allows.
-    stake_amount_base = 100.0
+    stake_amount_base = 5.0
 
     # --- DCA (position adjustment) ---
     position_adjustment_enable = True
@@ -57,10 +57,10 @@ class DcaFuturesLongShort(IStrategy):
     # Profit level (negative = price moved against you) that triggers each DCA buy.
     # Length must be >= max_entry_position_adjustment.
     # Here: DCA #1 at -3%, DCA #2 at -6%, DCA #3 at -9%.
-    dca_thresholds = [-0.03, -0.06, -0.09]
+    dca_thresholds = [-0.0065, -0.02015, -0.0488]
     # Each DCA buy = base stake * dca_multiplier ^ (DCA number).
     # 1.0 = same size every time. 1.5 = each buy is 1.5x the previous one.
-    dca_multiplier = 1.0
+    dca_multiplier = 2.0
 
     # --- Limit order pricing ---
     # Entry limit placed this far away from the current price (0.001 = 0.1%).
@@ -73,8 +73,8 @@ class DcaFuturesLongShort(IStrategy):
 
     # --- Trailing stop ---
     trailing_stop = True
-    trailing_stop_positive = 0.02             # trail 2% behind the best price
-    trailing_stop_positive_offset = 0.04      # trailing only activates after +4% profit
+    trailing_stop_positive = 0.0025             # trail 2% behind the best price
+    trailing_stop_positive_offset = 0.006      # trailing only activates after +4% profit
     trailing_only_offset_is_reached = True
 
     # --- Exit rules ---
