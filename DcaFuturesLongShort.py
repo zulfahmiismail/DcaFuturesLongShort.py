@@ -8,20 +8,20 @@ class DcaFuturesLongShort(IStrategy):
     timeframe = "15m"
     startup_candle_count = 100
     can_short = True
-    leverage_value = 2.0
-    stake_amount_base = 100.0
+    leverage_value = 3.0
+    stake_amount_base = 5.0
 
     position_adjustment_enable = True
     max_entry_position_adjustment = 3
-    dca_thresholds = [-0.03, -0.06, -0.09]
-    dca_multiplier = 1.0
+    dca_thresholds = [-0.0065, -0.02015, -0.0488]
+    dca_multiplier = 2.0
 
     entry_limit_offset = 0.001
     stoploss = -0.10
 
     trailing_stop = True
-    trailing_stop_positive = 0.02
-    trailing_stop_positive_offset = 0.04
+    trailing_stop_positive = 0.0025
+    trailing_stop_positive_offset = 0.006
     trailing_only_offset_is_reached = True
 
     exit_profit_only = True
